@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>휴포레 디스크 매니저 · Storage Control</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail" aria-label="메뉴">
+ <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10h22v12H5zM8 14h16M8 18h9M21 18h3M12 6h8M12 26h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>휴포레</strong><small>DISK MANAGER</small></div></div>
+ <nav><a href="#automation" class="navlink on"><span>00</span> 프로젝트 자동관리</a><a href="#overview" class="navlink"><span>01</span> 저장공간 현황</a><a href="#projects" class="navlink"><span>02</span> 프로젝트 분석</a><a href="#budget" class="navlink"><span>03</span> 작업 예산</a><a href="#plan" class="navlink"><span>04</span> 안전 정리 계획</a><a href="#guide" class="navlink"><span>05</span> 검증 기준</a></nav>
+ <div class="rail-foot"><span class="status-dot"></span><b>LOCAL FIRST</b><p>읽기 전용 후보판<br>외부 전송·자동 삭제 없음</p><span class="chip neutral">v0.1 · PIN3 Preview</span></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb">WORKSPACE <span>/</span> 스토리지 제어판</div><div class="topright"><span id="serverBadge" class="chip neutral">연결 확인 중</span><button type="button" class="ghost" id="refreshStatus">↻ 현황 새로고침</button></div></header>
+<section id="overview">
+<div class="hero">
+ <div class="hero-copy"><div class="eyebrow"><span class="tiny-line"></span> STORAGE INTELLIGENCE</div><h1>정리보다 <em>예방.</em><br>프로젝트를 자동으로 점검.</h1><p>처음 승인한 개발 범위에서 프로젝트를 발견하고, 일정하게 용량 상태를 점검합니다. 작업을 시작하기 전에 필요한 공간을 미리 확인하세요.</p><a class="primary cta" href="#automation">프로젝트 자동관리 시작 <span>↗</span></a></div>
+ <div class="hero-art" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 280 190"><defs><linearGradient id="metal" x1="0" x2="1"><stop stop-color="#163c4b"/><stop offset="1" stop-color="#091820"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#3ee5bf" stop-opacity=".7"/><stop offset="1" stop-color="#94f3b6" stop-opacity=".15"/></linearGradient></defs><g class="disk-stack" stroke="#56e4c0" stroke-width="1"><ellipse cx="140" cy="137" rx="91" ry="21" fill="#041017" opacity=".65"/><path d="M52 107v24c0 18 176 28 176 0v-24" fill="url(#metal)"/><ellipse cx="140" cy="107" rx="88" ry="28" fill="url(#metal)"/><path d="M52 78v23c0 18 176 27 176 0V78" fill="url(#metal)"/><ellipse cx="140" cy="78" rx="88" ry="28" fill="url(#metal)"/><path d="M52 50v23c0 18 176 27 176 0V50" fill="url(#metal)"/><ellipse cx="140" cy="50" rx="88" ry="28" fill="url(#glass)"/><ellipse cx="140" cy="50" rx="62" ry="18" fill="none" opacity=".45"/><ellipse cx="140" cy="50" rx="25" ry="7.5" fill="#081c24"/><path d="M140 39v22M112 50h56" opacity=".8"/><path d="M73 78h22M73 107h22M73 136h22" stroke="#a8f7d0" stroke-linecap="round" stroke-width="2.5"/><circle cx="207" cy="74" r="3" fill="#b6ffd4"/><circle cx="207" cy="103" r="3" fill="#b6ffd4"/><circle cx="207" cy="132" r="3" fill="#b6ffd4"/></g><path d="M140 9v13M30 50h18M232 50h18M140 160v15" stroke="#65eac8" stroke-dasharray="2 4" opacity=".6"/></svg><div class="art-label"><i></i> DISK HEALTH · OBSERVE</div></div>
+</div>
+<div id="notice" class="notice" role="status" aria-live="polite">PC 엔진의 현재 상태를 불러오는 중입니다.</div>
+<section id="automation" class="section automation-section">
+ <div class="section-head"><div><div class="kicker">00 / AUTONOMOUS WORKSPACE</div><h2>프로젝트 자동관리</h2><p>한 번 승인한 범위 안에서 새 작업 폴더를 발견하고, 용량 상태를 반복 점검합니다.</p></div><span id="autoBadge" class="chip neutral">자동관리 확인 중</span></div>
+ <div class="auto-banner"><div class="auto-banner-copy"><span class="auto-orbit" aria-hidden="true"><i></i></span><div><strong id="autoHeadline">자동관리 상태 확인 중</strong><p id="autoSummary">서버 상태 응답을 기다리고 있습니다. 분석/예측과 실제 파일 정리는 다른 기능입니다.</p></div></div><button id="autoScanBtn" class="primary" type="button" disabled>지금 검사 <span>↗</span></button></div>
+ <div class="auto-kpis"><article class="panel"><span>발견된 프로젝트</span><strong id="autoCount">미확인</strong><small>승인된 범위에 한함</small></article><article class="panel"><span>최근 완료 검사</span><strong id="autoLast">미확인</strong><small id="autoInterval">검사 간격 미확인</small></article><article class="panel"><span>다음 예약 검사</span><strong id="autoNext">미확인</strong><small>서버 예약 정보</small></article><article class="panel"><span>실제 자동 정리</span><strong id="autoCleanup">미확인</strong><small id="autoFixture">합성 정리 시험 미확인</small></article></div>
+ <div class="auto-grid">
+  <article class="panel onboarding"><div class="panel-head"><h3>01 · 최초 적용 범위</h3><span class="chip good">로컬 승인</span></div><ol class="onboard-list"><li><b>프로젝트 폴더 또는 개발용 부모 폴더 선택</b><p>전체 드라이브, 사용자 홈, 동기화 폴더와 민감한 데이터는 제외합니다.</p></li><li><b>실행 콘솔에서 정확한 경로 확인</b><p>승인된 범위 안에서만 자동 발견·검사가 가능합니다. 브라우저는 범위를 넓힐 수 없습니다.</p></li><li><b>자동 검사와 작업 전 예산 확인</b><p>서버를 실행한 동안 주기적으로 점검하며 업데이트·빌드 전 사전 점검을 이용할 수 있습니다.</p></li></ol><p class="help">범위를 바꾸려면 로컬 실행 콘솔의 정상 승인 절차로 돌아가세요. 이 화면에서 승인 변경이나 실제 파일 정리를 실행하지 않습니다.</p><div class="scope-list"><b>승인된 부모 폴더</b><ul id="autoParents"><li>미확인</li></ul><b>승인된 프로젝트</b><ul id="autoRoots"><li>미확인</li></ul></div></article>
+  <article class="panel preflight"><div class="panel-head"><h3>02 · 작업 전 사전 점검</h3><span class="chip amber">용량 예산</span></div><p class="muted">자동 발견된 프로젝트를 지정하면 그 볼륨의 현재 여유 용량을 서버가 조회합니다.</p><form id="autoFitForm" class="fit-form"><label class="full-field">프로젝트<select id="autoProject" required><option value="">프로젝트 선택</option></select></label><label>보호할 여유 (GiB)<input id="autoReserve" type="number" min="0" max="1048576" step="0.1" value="20" required></label><label>작업당 증가 (GiB)<input id="autoPerTask" type="number" min="0.001" max="1048576" step="0.001" placeholder="예: 2" required></label><label class="full-field">계획 동시 작업 수<input id="autoRequested" type="number" min="1" max="10000" step="1" value="2" required></label><button class="primary wide" type="submit" disabled>프로젝트의 현재 용량 점검 <span>↗</span></button></form><div id="autoFitResult" class="preflight-result" role="status" aria-live="polite">프로젝트를 선택한 뒤 사전 점검하세요. 입력값은 예상 성장량이며 실제 작업을 시작하지 않습니다.</div></article>
+ </div>
+ <article class="panel auto-list"><div class="panel-head auto-list-head"><div><h3>자동 발견·검사 결과</h3><p id="autoListHint" class="muted">초기 응답 대기 중</p></div><span id="autoStateBadge" class="chip neutral">측정 대기</span></div><div id="autoProjects" class="auto-projects"><p class="empty">자동관리 서버 상태를 읽지 못했습니다.</p></div><p id="autoMessage" class="inline-message" role="status" aria-live="polite"></p><p class="help">측정 시간과 유효 기간 이후에는 캐시 결과를 최신으로 해석하지 않습니다. 불완전 탐색 시 이전 프로젝트 기록만 유지하며 현재 존재를 단정하지 않습니다. 프로젝트 표지가 사라지면 직접 조회가 제한될 수 있습니다. 회수 예상량은 삭제 승인이 아닙니다. 실제 정리·이동·외부 데이터 변경 및 작업 실행은 제공하지 않습니다.</p></article>
+</section>
+<div class="section-head"><div><div class="kicker">01 / VOLUMES</div><h2>드라이브 여유 공간</h2></div><span id="observedAt" class="muted">측정 대기</span></div>
+<div id="volumeGrid" class="volume-grid" aria-live="polite"><div class="empty">볼륨 상태 대기 중</div></div>
+<div class="section-head"><div><div class="kicker">02 / EVIDENCE</div><h2>선택한 프로젝트 분석</h2></div><span id="analysisAt" class="muted">아직 분석하지 않음</span></div>
+<div class="metrics">
+ <article><span class="metric-mark mint"></span><p>논리 용량</p><strong id="logical">미확인</strong><small>파일 크기의 합</small></article>
+ <article><span class="metric-mark blue"></span><p>실제 할당량 추정</p><strong id="allocated">미확인</strong><small>물리적으로 차지하는 추정치</small></article>
+ <article><span class="metric-mark amber"></span><p>물리적 회수 예상량</p><strong id="reclaim">미확인</strong><small>모두 제거할 경우의 추정치</small></article>
+ <article><span class="metric-mark gray"></span><p>승인된 안전 정리량</p><strong id="approved">미확인</strong><small>사용자가 검토·승인한 범위</small></article>
+ <article><span class="metric-mark gray"></span><p>실측 확보량</p><strong id="actual">미실측</strong><small>실제 정리 전후 관측값</small></article>
+</div><p class="annotation" id="totalsNote">아직 분석 결과가 없습니다. 표시값은 안전한 삭제 용량과 동일하지 않습니다.</p>
+</section>
+<section id="projects" class="section">
+<div class="section-head"><div><div class="kicker">03 / WORKSPACES</div><h2>프로젝트 분석</h2><p>허용된 범위의 경로를 직접 선택하거나 추가한 뒤 분석하세요.</p></div><span id="scopeBadge" class="chip neutral">선택 0개</span></div>
+<div class="project-grid">
+ <div class="panel"><div class="panel-head"><h3>분석할 경로</h3><span class="chip neutral">명시적 선택만</span></div>
+  <div id="roots" class="roots"><p class="muted">서버에서 허용 경로를 불러오고 있습니다.</p></div>
+  <form id="addPathForm" class="inputrow"><label class="sr-only" for="pathInput">허용된 하위 경로</label><input id="pathInput" type="text" autocomplete="off" spellcheck="false" placeholder="허용된 하위 폴더 경로"><button class="ghost" type="submit">추가</button></form>
+  <p class="help">서버가 경로 허용 여부를 검증합니다. 데이터는 분석용으로만 읽으며 폴더를 이동하거나 변경하지 않습니다.</p>
+  <button id="analyzeBtn" class="primary wide" type="button" disabled>선택한 경로 읽기 전용 분석 <span>↗</span></button><p id="analyzeMessage" class="inline-message" role="status" aria-live="polite"></p>
+ </div>
+ <div class="panel inspector"><div class="panel-head"><h3>검증 근거</h3><span id="riskBadge" class="chip neutral">미확인</span></div><div id="detail"><p class="empty">결과 목록에서 폴더를 선택하면 측정값, 보호 조건, 위험 판단 근거가 표시됩니다.</p></div></div>
+</div>
+<div class="panel table-panel"><div class="panel-head table-head"><div><h3>폴더별 측정 결과</h3><span id="resultCount" class="muted">0개</span></div><div class="table-controls"><input id="search" type="search" placeholder="경로·위험 검색" aria-label="결과 검색"><select id="sort" aria-label="결과 정렬"><option value="reclaimableBytes">회수 예상량 큰 순</option><option value="allocatedBytes">할당량 큰 순</option><option value="logicalBytes">논리 용량 큰 순</option><option value="path">경로 이름순</option></select><button id="exportBtn" class="ghost" disabled>JSON 저장</button></div></div><div class="table-wrap"><table><thead><tr><th>프로젝트·폴더</th><th>논리 용량</th><th>할당량 추정</th><th>회수 예상량</th><th>위험·측정 상태</th></tr></thead><tbody id="results"><tr><td colspan="5">분석 후 결과를 확인할 수 있습니다.</td></tr></tbody></table></div><div class="table-foot">회수 예상량은 승인되지 않은 추정치이며, 여러 폴더에 동일한 하드링크가 포함되면 합산할 수 없습니다. 보호 항목을 제외한 부분 논리 집계는 해당 열의 별도 관측값으로 표시되며 전체 크기와 합산하지 않습니다.</div></div>
+</section>
+<section id="budget" class="section"><div class="section-head"><div><div class="kicker">04 / CAPACITY</div><h2>다음 작업을 위한 용량 예산</h2><p>측정된 드라이브 여유 공간을 기준으로 작업 슬롯을 추정합니다.</p></div><span class="chip amber">예상 계산</span></div>
+<div class="budget-grid"><div class="panel"><div class="panel-head"><h3>작업 시작 전 계획</h3></div>
+<form id="fitForm" class="fit-form"><label>사용할 드라이브<select id="fitVolume" required><option value="">드라이브 선택</option></select></label><label>남겨둘 여유 공간 (GiB)<input id="reserve" type="number" min="0" max="1048576" step="0.1" value="20" required></label><label>한 작업 예상 증가량 (GiB)<input id="perTask" type="number" min="0.001" max="1048576" step="0.001" placeholder="예: 2" required></label><label>동시 작업 수<input id="requested" type="number" min="1" max="10000" step="1" value="2" required></label><button class="primary wide" type="submit">가능한 작업 슬롯 계산 <span>↗</span></button></form><p class="help">한 작업 증가량은 사용자가 입력한 가정입니다. 실제 CPU·RAM·작업 충돌 제한은 따로 확인합니다. 1 GiB = 1,073,741,824바이트.</p></div>
+<div class="panel fit-output"><div class="panel-head"><h3>디스크 기준 최대 작업 수</h3><span id="fitBadge" class="chip neutral">계산 전</span></div><div class="fit-big"><strong id="maxSlots">–</strong><span>슬롯</span></div><div class="fit-details"><div><span>필요 예상 용량</span><b id="fitNeed">미확인</b></div><div><span>사용 가능 용량</span><b id="fitAvailable">미확인</b></div><div><span>작업 부족 예상량</span><b id="fitShortfall">미확인</b></div><div><span>예비 공간 부족량</span><b id="fitReserveShortfall">미확인</b></div></div><p id="fitMessage" class="inline-message" role="status">드라이브와 작업 증가량을 입력하세요.</p><ul id="fitAssumptions" class="reason-list"></ul></div>
+</div></section>
+<section id="plan" class="section"><div class="section-head"><div><div class="kicker">05 / CONTROL</div><h2>안전 정리 계획</h2><p>계획 확인만 가능한 읽기 전용 단계입니다. 이 화면에서는 파일을 삭제하거나 이동할 수 없습니다.</p></div><span class="chip amber">미리보기 전용</span></div><div class="panel plan-panel"><div><h3>선택한 경로의 보호·검토 조건 확인</h3><p>정리 대상과 위험 근거를 다시 조회합니다. 승인·삭제·실측은 이 버전의 실행 범위가 아닙니다.</p></div><button id="planBtn" class="primary" type="button" disabled>정리 계획 미리보기 <span>↗</span></button><div id="planResult" class="plan-result" role="status" aria-live="polite">프로젝트를 선택한 뒤 계획을 확인하세요.</div></div></section>
+<section id="guide" class="section"><div class="section-head"><div><div class="kicker">06 / TRUST</div><h2>왜 같은 10GB가 아닐까요?</h2></div><span class="chip neutral">측정 기준</span></div><div class="guide-grid"><article class="panel"><div class="guide-icon">01</div><h3>하드링크</h3><p>한 실제 파일을 여러 경로가 가리키면 폴더별 논리 용량이 커 보일 수 있습니다. 다른 링크가 남아 있으면 해당 파일의 물리 공간은 해제되지 않습니다.</p></article><article class="panel"><div class="guide-icon">02</div><h3>클라우드 동기화</h3><p>동기화 임시 링크나 복사본이 남아 실제 확보량이 달라질 수 있습니다. 동기화 폴더나 사용자 데이터는 자동 정리하지 않습니다. 연결 여부는 별도 확인 전 미확인입니다.</p></article><article class="panel"><div class="guide-icon">03</div><h3>검증·복구판 보호</h3><p>최신 검증판, 직전 정상 복구판, 사용자 자료, 계정 정보와 진행 중 작업은 보존해야 합니다. 경로 기반 위험 분류만으로 안전성을 보장하지 않습니다.</p></article></div></section>
+<footer>HUPore Disk Manager · v0.1 Preview <span>로컬 분석 · 안전한 판단 · 근거 중심</span></footer>
+</main>
+</div>
+</body>
+</html>

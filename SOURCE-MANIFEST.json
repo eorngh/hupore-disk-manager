@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "product": "Hupore Disk Manager",
+  "edition": "public beta source staging",
+  "huporeLicense": "MIT",
+  "upstream": "Agentdisk 0.4.2 (MIT OR Apache-2.0)",
+  "upstreamVendorExeIncluded": false,
+  "pin3ManifestSHA256": "E09E2416FCFB39BC74757E613413392CAEA7D8A042099770154B032E5E243E95",
+  "originalPayloadVerified": 21,
+  "autoCleanupRealProjects": false,
+  "verification": {
+    "syntax": "9/9",
+    "sourceRegression": "21 pass, 2 skipped optional executable, 0 fail",
+    "sourceOnlyHttp": "5/5",
+    "launcherScopeValidation": "PASS no scan",
+    "fixtureResidue": 0,
+    "runtimeScopeConfigPresent": false,
+    "privacyPatternAndAllowlist": "PASS",
+    "actualBrowser": "NOT_TESTED on staging",
+    "secondPC": "NOT_TESTED"
+  },
+  "payload": {
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "sha256": "E963398A56FECB4C3E2A50C7D6F2D81660BB18E01803966D740E22FE3B9E7BFC",
+      "bytes": 1228,
+      "origin": "public issue template copy",
+      "sourceSHA256": "E963398A56FECB4C3E2A50C7D6F2D81660BB18E01803966D740E22FE3B9E7BFC"
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "sha256": "C005576B45821F9B58D1E776EBD5C89F3E22F5C8EF24B0B8E48122520B3F8E60",
+      "bytes": 941,
+      "origin": "public issue template copy",
+      "sourceSHA256": "C005576B45821F9B58D1E776EBD5C89F3E22F5C8EF24B0B8E48122520B3F8E60"
+    },
+    ".gitignore": {
+      "sha256": "DEFA1696D78E71295D97184C6B565BBF250BB13F2A76FBF2E678E6E24172B537",
+      "bytes": 379,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "agent-office-bridge.md": {
+      "sha256": "94511CB3B1EF7B33641BE35FFA1A8FEBF7EF05F2745B9874374FB202AC5D9073",
+      "bytes": 2206,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "94511CB3B1EF7B33641BE35FFA1A8FEBF7EF05F2745B9874374FB202AC5D9073"
+    },
+    "agent-skill/SKILL.md": {
+      "sha256": "131B5F9CC8F541B90024E7A62C4DC46177F7078D702FE5EEBEA37D89B0AF7B5C",
+      "bytes": 3311,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "131B5F9CC8F541B90024E7A62C4DC46177F7078D702FE5EEBEA37D89B0AF7B5C"
+    },
+    "automation-tests.cjs": {
+      "sha256": "C8C0094ABDEE1019C807A2E661266A71556E366CCB213C2EC54E79024E59A91F",
+      "bytes": 18693,
+      "origin": "staging-generalized privacy/protection or optional binary test skip",
+      "sourceSHA256": "F4327EFE3900F5D7B72E977D4B401634075C5614A075F3422C3E64DA2FF69669"
+    },
+    "automation.cjs": {
+      "sha256": "4F6C396A68CCDF4CD5C30D42CA0DFFCB261CE15626B23C64FC72E7A811F04CEA",
+      "bytes": 7661,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "4F6C396A68CCDF4CD5C30D42CA0DFFCB261CE15626B23C64FC72E7A811F04CEA"
+    },
+    "BENCHMARK.md": {
+      "sha256": "4D32BBEB9DD98237A4BEAEFAA7EC194545440BAF45262D1E7DF5B02DDB2BD379",
+      "bytes": 3861,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "engine.cjs": {
+      "sha256": "2C61FF4872A30772C4D8F8CED2E768366D8F380CB6ECEE50D37B86206FAD2563",
+      "bytes": 16298,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "2C61FF4872A30772C4D8F8CED2E768366D8F380CB6ECEE50D37B86206FAD2563"
+    },
+    "launch.cjs": {
+      "sha256": "2ECCE7DC72B0AF4B027D33027EC54E85CA2239E636625E1DDE9CEC6D577CDBD1",
+      "bytes": 4099,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "2ECCE7DC72B0AF4B027D33027EC54E85CA2239E636625E1DDE9CEC6D577CDBD1"
+    },
+    "LICENSE": {
+      "sha256": "159DB9AB4974C3A5D875F44FDD01E0E6272EF322A241454D403ECB629AC4B12F",
+      "bytes": 1089,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "mcp.cjs": {
+      "sha256": "B74FC95477F39CABA27285A2877BED53AC09C52F537E568700C63AEBACDD8367",
+      "bytes": 4641,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "B74FC95477F39CABA27285A2877BED53AC09C52F537E568700C63AEBACDD8367"
+    },
+    "public/app.js": {
+      "sha256": "E817E91D180E3B8A5E1449585A8D71B54C9AA955D70DFF3FB3642EF425069BD6",
+      "bytes": 35072,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "E817E91D180E3B8A5E1449585A8D71B54C9AA955D70DFF3FB3642EF425069BD6"
+    },
+    "public/index.html": {
+      "sha256": "A2F9C118E7B8030365FA87A3C179D45CF0322C72C838582010644189BE641373",
+      "bytes": 17189,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "A2F9C118E7B8030365FA87A3C179D45CF0322C72C838582010644189BE641373"
+    },
+    "public/style.css": {
+      "sha256": "3063081A1246DC55DC3783BCDFD4C5EF19C4CF4E93F847AF8E062AD1CB06474C",
+      "bytes": 20214,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "3063081A1246DC55DC3783BCDFD4C5EF19C4CF4E93F847AF8E062AD1CB06474C"
+    },
+    "README.md": {
+      "sha256": "AFAF7370BB2CD76ED96071C80E6CA5FCCB99B3E0349989907FBE394C19AAF2CA",
+      "bytes": 10176,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "RELEASE-CHECKS.md": {
+      "sha256": "9614F5E479B822584336F0A4A97C02C511D1661AEB618F9723C3A0C441569D2A",
+      "bytes": 3060,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "scope-policy.cjs": {
+      "sha256": "D278BA4BDF1BB9A6771903602F633172A596C34B509B3FD926F16FAC1D38A5DF",
+      "bytes": 12685,
+      "origin": "staging-generalized privacy/protection or optional binary test skip",
+      "sourceSHA256": "96EDB1D31C86573D49BE2D94F9C30A7A00BF7E8E4242F0A059393F6E32FEFB97"
+    },
+    "SECURITY.md": {
+      "sha256": "739CDD099D8B380D6FDA3D37AEC4CDE261506314F8E5631A3BB789D93D1C641A",
+      "bytes": 1288,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "server.cjs": {
+      "sha256": "5B8426A15DE3317526083BBA118907D545D938C063BF78CBF851DFBDA5CD5772",
+      "bytes": 6674,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "5B8426A15DE3317526083BBA118907D545D938C063BF78CBF851DFBDA5CD5772"
+    },
+    "Start-DiskManager.bat": {
+      "sha256": "4A96EEC33F30392D2C713CC2036FD8BCAB3FDC0E4A8560AF00F62E30F62A3A89",
+      "bytes": 815,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "4A96EEC33F30392D2C713CC2036FD8BCAB3FDC0E4A8560AF00F62E30F62A3A89"
+    },
+    "synthetic-cleanup.cjs": {
+      "sha256": "F4D1E5A649BF5F44A9A86382E13EBB15F0020E227EFCCF95E513705BA9800D15",
+      "bytes": 5797,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "F4D1E5A649BF5F44A9A86382E13EBB15F0020E227EFCCF95E513705BA9800D15"
+    },
+    "THIRD-PARTY-NOTICES.md": {
+      "sha256": "2325DEE2E8C36C133E9DBCA861FE3ACD3E177107CB9FF67563EB36F51ECA16D0",
+      "bytes": 1364,
+      "origin": "new public documentation",
+      "sourceSHA256": null
+    },
+    "vendor/agentdisk/LICENSE": {
+      "sha256": "2E29F06963B3CB6F794F6B2190AC5A4D87D11A6C6BA35D59F0329CB65C7E5DDD",
+      "bytes": 1090,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "2E29F06963B3CB6F794F6B2190AC5A4D87D11A6C6BA35D59F0329CB65C7E5DDD"
+    },
+    "vendor/agentdisk/LICENSE-APACHE": {
+      "sha256": "3DDF9BE5C28FE27DAD143A5DC76EEA25222AD1DD68934A047064E56ED2FA40C5",
+      "bytes": 11560,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "3DDF9BE5C28FE27DAD143A5DC76EEA25222AD1DD68934A047064E56ED2FA40C5"
+    },
+    "vendor/agentdisk/README.md": {
+      "sha256": "26B67CEAF5A77142955D1034B6C10E420E8D08879B72DA0DA57FE4A07D0C2A99",
+      "bytes": 15891,
+      "origin": "exact PIN3 payload",
+      "sourceSHA256": "26B67CEAF5A77142955D1034B6C10E420E8D08879B72DA0DA57FE4A07D0C2A99"
+    }
+  }
+}
